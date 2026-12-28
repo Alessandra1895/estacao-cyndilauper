@@ -42,7 +42,7 @@ body {
 }
 
 /* ==========================================================================
-   VIDEO MODE (100% Pure Fullscreen, scale 1.12 crop, no black borders)
+   VIDEO MODE (fullscreen cover without extra zoom)
    ========================================================================== */
 .video-layer {
   position: fixed;
@@ -62,7 +62,7 @@ body {
   height: 56.25vw;
   min-width: 177.78vh;
   min-height: 100vh;
-  transform: translate(-50%, -50%) scale(1.12);
+  transform: translate(-50%, -50%);
   transform-origin: center center;
   pointer-events: none;
 }

@@ -1004,6 +1004,21 @@ const PLAYLIST = [
     "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
     "isMusicVideo": true,
     "isLive": true
+  },
+  {
+    "youtubeId": "puSS2KsnQ-k",
+    "title": "Live...At Last (concerto completo)",
+    "artist": "Cyndi Lauper",
+    "album": "Live...At Last",
+    "year": 2004,
+    "genre": "Ao vivo",
+    "duration": 6300,
+    "trackNumber": 1,
+    "trackCount": 1,
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/cb/6d/7c/cb6d7c16-5fdd-4fff-74a3-11d7716cc19f/dj.vncftvdp.jpg/600x600bb.jpg",
+    "isMusicVideo": true,
+    "isLive": true,
+    "fullConcert": true
   }
 ];
 
@@ -1179,7 +1194,7 @@ function applyTrackUI(index) {
   dom.audioCover.alt = `Capa de ${currentTrack.album}`;
   dom.audioTitle.textContent = currentTrack.title;
   dom.audioMeta.textContent = `${currentTrack.album} • ${currentTrack.year} • ${currentTrack.genre} • ${formatDuration(currentTrack.duration)}`;
-  dom.audioTrackPos.textContent = `Faixa ${currentTrack.trackNumber} de ${currentTrack.trackCount}`;
+  dom.audioTrackPos.textContent = currentTrack.fullConcert ? 'Show completo' : `Faixa ${currentTrack.trackNumber} de ${currentTrack.trackCount}`;
   dom.audioNext.textContent = nextTrack.title;
 
   // Bottom Mini Player

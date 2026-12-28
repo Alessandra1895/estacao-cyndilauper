@@ -1019,6 +1019,53 @@ const PLAYLIST = [
     "isMusicVideo": true,
     "isLive": true,
     "fullConcert": true
+  },
+  {
+    "youtubeId": "-8GNLqU7Jt8",
+    "title": "Live at Rock in Rio Lisboa 2026 (concerto completo)",
+    "artist": "Cyndi Lauper",
+    "album": "Rock in Rio Lisboa 2026",
+    "year": 2026,
+    "genre": "Ao vivo",
+    "duration": 3728,
+    "trackNumber": 1,
+    "trackCount": 1,
+    "cover": "https://i.ytimg.com/vi/-8GNLqU7Jt8/hqdefault.jpg",
+    "isMusicVideo": true,
+    "isLive": true,
+    "fullConcert": true,
+    "sourceChannel": "Sound Clips (canal de terceiros)"
+  },
+  {
+    "youtubeId": "TY8yjFbkJy4",
+    "title": "Front And Center 2015 (concerto completo)",
+    "artist": "Cyndi Lauper",
+    "album": "Front And Center 2015",
+    "year": 2015,
+    "genre": "Ao vivo",
+    "duration": 3279,
+    "trackNumber": 1,
+    "trackCount": 1,
+    "cover": "https://i.ytimg.com/vi/TY8yjFbkJy4/hqdefault.jpg",
+    "isMusicVideo": true,
+    "isLive": true,
+    "fullConcert": true,
+    "sourceChannel": "Alexandre Cabral (canal de terceiros)"
+  },
+  {
+    "youtubeId": "pp4suZ4jNXg",
+    "title": "Money Changes Everything (Live)",
+    "artist": "Cyndi Lauper",
+    "album": "Performance ao vivo",
+    "year": 2014,
+    "genre": "Ao vivo",
+    "duration": 411,
+    "trackNumber": 1,
+    "trackCount": 1,
+    "cover": "https://i.ytimg.com/vi/pp4suZ4jNXg/hqdefault.jpg",
+    "isMusicVideo": true,
+    "isLive": true,
+    "sourceChannel": "CyndiLauperVEVO"
   }
 ];
 

@@ -788,7 +788,7 @@ const PLAYLIST = [
     "duration": 429,
     "trackNumber": 16,
     "trackCount": 17,
-    "cover": "https://i.ytimg.com/vi/iS61LkCObFc/hqdefault.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/f8/db/b4/f8dbb4b3-899d-a64a-26f5-d9408fb3a2d0/CyndiLauper_CyndiLauperInParis_G010005109251F_2000x3000_RGB_Poster.jpg/1200x675.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -802,7 +802,7 @@ const PLAYLIST = [
     "duration": 302,
     "trackNumber": 7,
     "trackCount": 17,
-    "cover": "https://i.ytimg.com/vi/aNL1d6hFmH4/hqdefault.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/f8/db/b4/f8dbb4b3-899d-a64a-26f5-d9408fb3a2d0/CyndiLauper_CyndiLauperInParis_G010005109251F_2000x3000_RGB_Poster.jpg/1200x675.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -816,7 +816,7 @@ const PLAYLIST = [
     "duration": 215,
     "trackNumber": 2,
     "trackCount": 17,
-    "cover": "https://i.ytimg.com/vi/HXaJ1sAnLs8/hqdefault.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/f8/db/b4/f8dbb4b3-899d-a64a-26f5-d9408fb3a2d0/CyndiLauper_CyndiLauperInParis_G010005109251F_2000x3000_RGB_Poster.jpg/1200x675.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -830,7 +830,7 @@ const PLAYLIST = [
     "duration": 265,
     "trackNumber": 13,
     "trackCount": 17,
-    "cover": "https://i.ytimg.com/vi/wdqDfzUUyTE/hqdefault.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/f8/db/b4/f8dbb4b3-899d-a64a-26f5-d9408fb3a2d0/CyndiLauper_CyndiLauperInParis_G010005109251F_2000x3000_RGB_Poster.jpg/1200x675.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -844,7 +844,7 @@ const PLAYLIST = [
     "duration": 246,
     "trackNumber": 11,
     "trackCount": 17,
-    "cover": "https://i.ytimg.com/vi/3MARhec-E4g/hqdefault.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/f8/db/b4/f8dbb4b3-899d-a64a-26f5-d9408fb3a2d0/CyndiLauper_CyndiLauperInParis_G010005109251F_2000x3000_RGB_Poster.jpg/1200x675.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -858,7 +858,7 @@ const PLAYLIST = [
     "duration": 174,
     "trackNumber": 9,
     "trackCount": 17,
-    "cover": "https://i.ytimg.com/vi/rCIkYzMKeN4/hqdefault.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/f8/db/b4/f8dbb4b3-899d-a64a-26f5-d9408fb3a2d0/CyndiLauper_CyndiLauperInParis_G010005109251F_2000x3000_RGB_Poster.jpg/1200x675.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -872,7 +872,7 @@ const PLAYLIST = [
     "duration": 296,
     "trackNumber": 5,
     "trackCount": 17,
-    "cover": "https://i.ytimg.com/vi/U8NXe-SgnEk/hqdefault.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/f8/db/b4/f8dbb4b3-899d-a64a-26f5-d9408fb3a2d0/CyndiLauper_CyndiLauperInParis_G010005109251F_2000x3000_RGB_Poster.jpg/1200x675.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -886,7 +886,7 @@ const PLAYLIST = [
     "duration": 299,
     "trackNumber": 12,
     "trackCount": 17,
-    "cover": "https://i.ytimg.com/vi/bxVIdzbuaxE/hqdefault.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/f8/db/b4/f8dbb4b3-899d-a64a-26f5-d9408fb3a2d0/CyndiLauper_CyndiLauperInParis_G010005109251F_2000x3000_RGB_Poster.jpg/1200x675.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -965,7 +965,7 @@ const PLAYLIST = [
     "duration": 234,
     "trackNumber": 10,
     "trackCount": 17,
-    "cover": "https://i.ytimg.com/vi/QD6ZRJOvxXw/hqdefault.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/f8/db/b4/f8dbb4b3-899d-a64a-26f5-d9408fb3a2d0/CyndiLauper_CyndiLauperInParis_G010005109251F_2000x3000_RGB_Poster.jpg/1200x675.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -979,7 +979,7 @@ const PLAYLIST = [
     "duration": 355,
     "trackNumber": 14,
     "trackCount": 17,
-    "cover": "https://i.ytimg.com/vi/VfKr9-k0cAE/hqdefault.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/f8/db/b4/f8dbb4b3-899d-a64a-26f5-d9408fb3a2d0/CyndiLauper_CyndiLauperInParis_G010005109251F_2000x3000_RGB_Poster.jpg/1200x675.jpg",
     "isMusicVideo": true,
     "isLive": true
   },

@@ -613,8 +613,9 @@ const PLAYLIST = [
     "duration": 274,
     "trackNumber": 1,
     "trackCount": 10,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/8a/8c/13/8a8c13e0-06af-1710-7b7d-ebec65fb8361/074643893022.jpg/600x600bb.jpg",
-    "isMusicVideo": true
+    "cover": "https://i.ytimg.com/vi/yPSFERlqPfo/hqdefault.jpg",
+    "isMusicVideo": true,
+    "isLive": true
   },
   {
     "youtubeId": "HC974aTNUeg",
@@ -639,8 +640,9 @@ const PLAYLIST = [
     "duration": 334,
     "trackNumber": 3,
     "trackCount": 10,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/8a/8c/13/8a8c13e0-06af-1710-7b7d-ebec65fb8361/074643893022.jpg/600x600bb.jpg",
-    "isMusicVideo": true
+    "cover": "https://i.ytimg.com/vi/8I_Z3TcxQ24/hqdefault.jpg",
+    "isMusicVideo": true,
+    "isLive": true
   },
   {
     "youtubeId": "Z5nBnIVqYSI",
@@ -665,8 +667,9 @@ const PLAYLIST = [
     "duration": 233,
     "trackNumber": 7,
     "trackCount": 10,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
-    "isMusicVideo": true
+    "cover": "https://i.ytimg.com/vi/KeH7byAGoFI/hqdefault.jpg",
+    "isMusicVideo": true,
+    "isLive": true
   },
   {
     "youtubeId": "WKayiRVyKbw",
@@ -678,8 +681,9 @@ const PLAYLIST = [
     "duration": 241,
     "trackNumber": 2,
     "trackCount": 11,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a4/1f/84/a41f84f7-b95e-d2fd-4554-479f217c30ae/5400863138325_cover.jpg/600x600bb.jpg",
-    "isMusicVideo": true
+    "cover": "https://i.ytimg.com/vi/WKayiRVyKbw/hqdefault.jpg",
+    "isMusicVideo": true,
+    "isLive": true
   },
   {
     "youtubeId": "_ELrvEkXSuk",
@@ -704,8 +708,9 @@ const PLAYLIST = [
     "duration": 201,
     "trackNumber": 1,
     "trackCount": 11,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a4/1f/84/a41f84f7-b95e-d2fd-4554-479f217c30ae/5400863138325_cover.jpg/600x600bb.jpg",
-    "isMusicVideo": true
+    "cover": "https://i.ytimg.com/vi/A5pyJy9zAfs/hqdefault.jpg",
+    "isMusicVideo": true,
+    "isLive": true
   },
   {
     "youtubeId": "AlIEXppriM8",
@@ -730,8 +735,9 @@ const PLAYLIST = [
     "duration": 193,
     "trackNumber": 3,
     "trackCount": 3,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/65/5c/bf/655cbf17-1f59-7504-93cd-253785f794de/195497279135.jpg/600x600bb.jpg",
-    "isMusicVideo": true
+    "cover": "https://i.ytimg.com/vi/Wsp0UL_A42k/hqdefault.jpg",
+    "isMusicVideo": true,
+    "isLive": true
   },
   {
     "youtubeId": "KTtR4juD-vo",
@@ -782,7 +788,7 @@ const PLAYLIST = [
     "duration": 429,
     "trackNumber": 16,
     "trackCount": 17,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "cover": "https://i.ytimg.com/vi/iS61LkCObFc/hqdefault.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -796,7 +802,7 @@ const PLAYLIST = [
     "duration": 302,
     "trackNumber": 7,
     "trackCount": 17,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "cover": "https://i.ytimg.com/vi/aNL1d6hFmH4/hqdefault.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -810,7 +816,7 @@ const PLAYLIST = [
     "duration": 215,
     "trackNumber": 2,
     "trackCount": 17,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "cover": "https://i.ytimg.com/vi/HXaJ1sAnLs8/hqdefault.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -824,7 +830,7 @@ const PLAYLIST = [
     "duration": 265,
     "trackNumber": 13,
     "trackCount": 17,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "cover": "https://i.ytimg.com/vi/wdqDfzUUyTE/hqdefault.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -838,7 +844,7 @@ const PLAYLIST = [
     "duration": 246,
     "trackNumber": 11,
     "trackCount": 17,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "cover": "https://i.ytimg.com/vi/3MARhec-E4g/hqdefault.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -852,7 +858,7 @@ const PLAYLIST = [
     "duration": 174,
     "trackNumber": 9,
     "trackCount": 17,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "cover": "https://i.ytimg.com/vi/rCIkYzMKeN4/hqdefault.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -866,7 +872,7 @@ const PLAYLIST = [
     "duration": 296,
     "trackNumber": 5,
     "trackCount": 17,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "cover": "https://i.ytimg.com/vi/U8NXe-SgnEk/hqdefault.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -880,7 +886,7 @@ const PLAYLIST = [
     "duration": 299,
     "trackNumber": 12,
     "trackCount": 17,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "cover": "https://i.ytimg.com/vi/bxVIdzbuaxE/hqdefault.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -894,7 +900,7 @@ const PLAYLIST = [
     "duration": 344,
     "trackNumber": 4,
     "trackCount": 13,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/cb/6d/7c/cb6d7c16-5fdd-4fff-74a3-11d7716cc19f/dj.vncftvdp.jpg/600x600bb.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a4/1f/84/a41f84f7-b95e-d2fd-4554-479f217c30ae/5400863138325_cover.jpg/600x600bb.jpg",
     "isMusicVideo": true
   },
   {
@@ -907,7 +913,7 @@ const PLAYLIST = [
     "duration": 323,
     "trackNumber": 5,
     "trackCount": 13,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/cb/6d/7c/cb6d7c16-5fdd-4fff-74a3-11d7716cc19f/dj.vncftvdp.jpg/600x600bb.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a4/1f/84/a41f84f7-b95e-d2fd-4554-479f217c30ae/5400863138325_cover.jpg/600x600bb.jpg",
     "isMusicVideo": true
   },
   {
@@ -920,7 +926,7 @@ const PLAYLIST = [
     "duration": 209,
     "trackNumber": 8,
     "trackCount": 13,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/cb/6d/7c/cb6d7c16-5fdd-4fff-74a3-11d7716cc19f/dj.vncftvdp.jpg/600x600bb.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a4/1f/84/a41f84f7-b95e-d2fd-4554-479f217c30ae/5400863138325_cover.jpg/600x600bb.jpg",
     "isMusicVideo": true
   },
   {
@@ -933,7 +939,7 @@ const PLAYLIST = [
     "duration": 319,
     "trackNumber": 10,
     "trackCount": 13,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/cb/6d/7c/cb6d7c16-5fdd-4fff-74a3-11d7716cc19f/dj.vncftvdp.jpg/600x600bb.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a4/1f/84/a41f84f7-b95e-d2fd-4554-479f217c30ae/5400863138325_cover.jpg/600x600bb.jpg",
     "isMusicVideo": true
   },
   {
@@ -946,7 +952,7 @@ const PLAYLIST = [
     "duration": 235,
     "trackNumber": 9,
     "trackCount": 13,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/cb/6d/7c/cb6d7c16-5fdd-4fff-74a3-11d7716cc19f/dj.vncftvdp.jpg/600x600bb.jpg",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a4/1f/84/a41f84f7-b95e-d2fd-4554-479f217c30ae/5400863138325_cover.jpg/600x600bb.jpg",
     "isMusicVideo": true
   },
   {
@@ -959,7 +965,7 @@ const PLAYLIST = [
     "duration": 234,
     "trackNumber": 10,
     "trackCount": 17,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "cover": "https://i.ytimg.com/vi/QD6ZRJOvxXw/hqdefault.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -973,7 +979,7 @@ const PLAYLIST = [
     "duration": 355,
     "trackNumber": 14,
     "trackCount": 17,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "cover": "https://i.ytimg.com/vi/VfKr9-k0cAE/hqdefault.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -987,7 +993,7 @@ const PLAYLIST = [
     "duration": 257,
     "trackNumber": 4,
     "trackCount": 10,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "cover": "https://i.ytimg.com/vi/8mVbIdKmj3g/hqdefault.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -1001,7 +1007,7 @@ const PLAYLIST = [
     "duration": 246,
     "trackNumber": 2,
     "trackCount": 12,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "cover": "https://i.ytimg.com/vi/q7j6CAgcEgE/hqdefault.jpg",
     "isMusicVideo": true,
     "isLive": true
   },
@@ -1015,7 +1021,7 @@ const PLAYLIST = [
     "duration": 6300,
     "trackNumber": 1,
     "trackCount": 1,
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/cb/6d/7c/cb6d7c16-5fdd-4fff-74a3-11d7716cc19f/dj.vncftvdp.jpg/600x600bb.jpg",
+    "cover": "https://i.ytimg.com/vi/puSS2KsnQ-k/hqdefault.jpg",
     "isMusicVideo": true,
     "isLive": true,
     "fullConcert": true

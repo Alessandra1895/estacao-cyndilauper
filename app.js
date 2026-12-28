@@ -771,6 +771,118 @@ const PLAYLIST = [
     "trackCount": 12,
     "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/cb/6d/7c/cb6d7c16-5fdd-4fff-74a3-11d7716cc19f/dj.vncftvdp.jpg/600x600bb.jpg",
     "isMusicVideo": false
+  },
+  {
+    "youtubeId": "iS61LkCObFc",
+    "title": "Girls Just Want to Have Fun (Live in Paris)",
+    "artist": "Cyndi Lauper",
+    "album": "Live at Le Zénith, Paris (1987)",
+    "year": 1987,
+    "genre": "Pop",
+    "duration": 429,
+    "trackNumber": 16,
+    "trackCount": 17,
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "isMusicVideo": true,
+    "isLive": true
+  },
+  {
+    "youtubeId": "aNL1d6hFmH4",
+    "title": "She Bop (Live in Paris)",
+    "artist": "Cyndi Lauper",
+    "album": "Live at Le Zénith, Paris (1987)",
+    "year": 1987,
+    "genre": "Pop",
+    "duration": 302,
+    "trackNumber": 7,
+    "trackCount": 17,
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "isMusicVideo": true,
+    "isLive": true
+  },
+  {
+    "youtubeId": "HXaJ1sAnLs8",
+    "title": "The Goonies 'R' Good Enough (Live in Paris)",
+    "artist": "Cyndi Lauper",
+    "album": "Live at Le Zénith, Paris (1987)",
+    "year": 1987,
+    "genre": "Pop",
+    "duration": 215,
+    "trackNumber": 2,
+    "trackCount": 17,
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "isMusicVideo": true,
+    "isLive": true
+  },
+  {
+    "youtubeId": "wdqDfzUUyTE",
+    "title": "Time After Time (Live in Paris)",
+    "artist": "Cyndi Lauper",
+    "album": "Live at Le Zénith, Paris (1987)",
+    "year": 1987,
+    "genre": "Pop",
+    "duration": 265,
+    "trackNumber": 13,
+    "trackCount": 17,
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "isMusicVideo": true,
+    "isLive": true
+  },
+  {
+    "youtubeId": "3MARhec-E4g",
+    "title": "True Colors (Live in Paris)",
+    "artist": "Cyndi Lauper",
+    "album": "Live at Le Zénith, Paris (1987)",
+    "year": 1987,
+    "genre": "Pop",
+    "duration": 246,
+    "trackNumber": 11,
+    "trackCount": 17,
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "isMusicVideo": true,
+    "isLive": true
+  },
+  {
+    "youtubeId": "rCIkYzMKeN4",
+    "title": "911 (Live in Paris)",
+    "artist": "Cyndi Lauper",
+    "album": "Live at Le Zénith, Paris (1987)",
+    "year": 1987,
+    "genre": "Pop",
+    "duration": 174,
+    "trackNumber": 9,
+    "trackCount": 17,
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "isMusicVideo": true,
+    "isLive": true
+  },
+  {
+    "youtubeId": "U8NXe-SgnEk",
+    "title": "What's Going On (Live in Paris)",
+    "artist": "Cyndi Lauper",
+    "album": "Live at Le Zénith, Paris (1987)",
+    "year": 1987,
+    "genre": "Pop",
+    "duration": 296,
+    "trackNumber": 5,
+    "trackCount": 17,
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "isMusicVideo": true,
+    "isLive": true
+  },
+  {
+    "youtubeId": "bxVIdzbuaxE",
+    "title": "Maybe He'll Know (Live in Paris)",
+    "artist": "Cyndi Lauper",
+    "album": "Live at Le Zénith, Paris (1987)",
+    "year": 1987,
+    "genre": "Pop",
+    "duration": 299,
+    "trackNumber": 12,
+    "trackCount": 17,
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/17/43/7117438f-1691-db1b-0127-1af49dd59851/mzi.qnpikgfg.jpg/600x600bb.jpg",
+    "isMusicVideo": true,
+    "isLive": true
   }
 ];
 
@@ -968,7 +1080,7 @@ function renderDrawerRow(track, opts = {}) {
   const meta = `${escapeHtml(track.album)} • ${escapeHtml(track.year)}`;
   const dur = formatDuration(track.duration);
   const badgeClass = track.isMusicVideo ? 'mode-badge is-video' : 'mode-badge';
-  const badgeText = track.isMusicVideo ? 'Clipe' : 'Áudio';
+  const badgeText = track.isLive ? 'Ao vivo' : (track.isMusicVideo ? 'Clipe' : 'Áudio');
   const nowClass = opts.isNow ? 'track-item is-now' : 'track-item';
 
   return `

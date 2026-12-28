@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rádio Cyndi Lauper 24H</title>
+  <meta name="description" content="Transmissão 24 horas ao vivo e sincronizada com videoclipes e áudios oficiais da Cyndi Lauper." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#070709] text-white font-sans antialiased select-none">
+  <!-- Main Fullscreen Stage -->
+  <main id="stage" class="stage mode-video">
+    <!-- YouTube IFrame Layer (always mounted; visually hidden in audio mode) -->
+    <div id="video-layer" class="video-layer" aria-hidden="true">
+      <div class="video-frame-scaler">
+        <div id="yt-player"></div>
+      </div>
+      <!-- Subtle vignette & click-catcher so native YT chrome doesn't hijack hover/clicks -->
+      <div class="video-vignette"></div>
+    </div>
+
+    <!-- Clean Audio / Album Cover Layer (shown when isMusicVideo === false) -->
+    <section id="audio-layer" class="audio-layer" aria-label="Informações da música atual">
+      <!-- Fullscreen Blurred Cover Backdrop -->
+      <div id="audio-bg" class="audio-bg"></div>
+      <div class="audio-scrim"></div>
+
+      <!-- Centered Horizontal Content -->
+      <div class="audio-content">
+        <div class="cover-wrap">
+          <img
+            id="audio-cover"
+            src=""
+            alt="Capa do álbum"
+            class="album-cover"
+            decoding="async"
+          />
+        </div>
+
+        <div class="track-info">
+          <p class="artist-label">CYNDI LAUPER</p>
+          <h1 id="audio-title" class="track-title">---</h1>
+          <p id="audio-meta" class="track-meta">---</p>
+          <p id="audio-track-pos" class="track-pos">---</p>
+          <p class="up-next-inline">
+            <span class="up-next-label">A Seguir:</span>
+            <span id="audio-next">---</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Boot Curtain (fades out as soon as player initializes or track displays) -->
+    <div id="boot-overlay" class="boot-overlay">
+      <div class="boot-inner">
+        <span class="live-dot live-dot-lg"></span>
+        <span class="boot-text">SINTONIZANDO RÁDIO 24H</span>
+      </div>
+    </div>
+
+    <!-- Top-Right Persistent Corner HUD (Never overlaps top-left video logo/title) -->
+    <header id="top-hud" class="top-hud hud-item">
+      <div class="live-pill" role="status" aria-live="polite">
+        <span class="live-dot"></span>
+        <span>AO VIVO</span>
+      </div>
+
+      <button
+        id="schedule-btn"
+        type="button"
+        class="glass-btn"
+        aria-controls="schedule-drawer"
+        aria-expanded="false"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6" />
+          <line x1="8" y1="12" x2="21" y2="12" />
+          <line x1="8" y1="18" x2="21" y2="18" />
+          <circle cx="4" cy="6" r="1" fill="currentColor" stroke="none" />
+          <circle cx="4" cy="12" r="1" fill="currentColor" stroke="none" />
+          <circle cx="4" cy="18" r="1" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Programação</span>
+      </button>
+    </header>
+
+    <!-- Discreet Autoplay-Muted Prompt -->
+    <div id="unmute-prompt" class="unmute-prompt" role="alert">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <span>Clique em qualquer lugar para ativar o som</span>
+    </div>
+
+    <!-- Bottom Minimal Broadcast Control Bar -->
+    <footer id="bottom-hud" class="bottom-hud hud-item">
+      <div class="control-bar">
+        <!-- Now Playing Micro Info -->
+        <div class="now-playing-mini">
+          <img id="mini-cover" src="" alt="" class="mini-cover" />
+          <div class="min-w-0">
+            <div id="mini-title" class="mini-title">---</div>
+            <div class="mini-sub">
+              <span id="mini-album">Cyndi Lauper</span>
+              <span class="mini-sep">•</span>
+              <span id="mini-time" class="tabular-nums">0:00 / 0:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls: Mute/Unmute, Volume, Sync Live (NO Skip button) -->
+        <div class="control-actions">
+          <div class="volume-group">
+            <button
+              id="mute-btn"
+              type="button"
+              class="icon-btn"
+              title="Ouvir / Mutar"
+              aria-label="Ouvir ou mutar som"
+            >
+              <!-- Speaker On Icon -->
+              <svg id="icon-vol-on" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <!-- Speaker Muted Icon -->
+              <svg id="icon-vol-off" class="w-[18px] h-[18px] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </svg>
+              <span id="mute-label" class="hidden sm:inline text-xs font-medium tracking-wide">Mutar</span>
+            </button>
+
+            <input
+              id="volume-slider"
+              type="range"
+              min="0"
+              max="100"
+              value="80"
+              class="volume-slider"
+              aria-label="Volume"
+            />
+          </div>
+
+          <div class="bar-divider"></div>
+
+          <button
+            id="sync-btn"
+            type="button"
+            class="sync-btn"
+            title="Sincronizar com a transmissão AO VIVO"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10" />
+              <polyline points="1 20 1 14 7 14" />
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+            </svg>
+            <span>Sincronizar AO VIVO</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hairline Live Track Progress -->
+      <div class="progress-rail" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </footer>
+
+    <!-- Drawer Backdrop -->
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- Side Glassmorphism Schedule Drawer -->
+    <aside
+      id="schedule-drawer"
+      class="schedule-drawer"
+      aria-label="Programação da rádio"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <div>
+          <p class="drawer-kicker">RÁDIO CYNDI LAUPER 24H</p>
+          <h2 class="drawer-title">Programação</h2>
+        </div>
+        <button id="drawer-close" type="button" class="drawer-close-btn" aria-label="Fechar programação">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <section class="drawer-section">
+          <h3 class="drawer-section-title">No Ar Agora</h3>
+          <div id="drawer-now-playing"></div>
+        </section>
+
+        <section class="drawer-section">
+          <h3 class="drawer-section-title">A Seguir</h3>
+          <ul id="drawer-upcoming" class="track-list"></ul>
+        </section>
+
+        <section class="drawer-section">
+          <h3 class="drawer-section-title">Já Tocaram</h3>
+          <ul id="drawer-history" class="track-list"></ul>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Subtle Transient Toast (e.g. "Sincronizado ao vivo") -->
+    <div id="status-toast" class="status-toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

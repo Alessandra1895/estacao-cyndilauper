@@ -1075,9 +1075,12 @@ const PLAYLIST = [
   }
 ];
 
-// Uma semente fixa mantém a ordem embaralhada igual para todos os visitantes,
-// preservando a sincronização da programação entre recargas e dispositivos.
+// A ordem muda por ciclo e usa a mesma semente em todos os dispositivos.
+const PLAYLIST_SOURCE = PLAYLIST.slice();
+let activePlaylistCycle = null;
+
 function shufflePlaylist(items, seed) {
+  const shuffled = items.slice();
   let state = seed >>> 0;
   const nextRandom = () => {
     state += 0x6D2B79F5;
@@ -1087,16 +1090,17 @@ function shufflePlaylist(items, seed) {
     return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
   };
 
-  for (let index = items.length - 1; index > 0; index -= 1) {
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
     const otherIndex = Math.floor(nextRandom() * (index + 1));
-    [items[index], items[otherIndex]] = [items[otherIndex], items[index]];
+    [shuffled[index], shuffled[otherIndex]] = [shuffled[otherIndex], shuffled[index]];
   }
+
+  return shuffled;
 }
 
-shufflePlaylist(PLAYLIST, 0x20261229);
-
 const EPOCH = new Date('2026-01-01T00:00:00Z').getTime();
-const TOTAL_DURATION = PLAYLIST.reduce((sum, track) => sum + track.duration, 0);
+const TOTAL_DURATION = PLAYLIST_SOURCE.reduce((sum, track) => sum + track.duration, 0);
+const SHUFFLE_SEED = 0x20261229;
 const AUTO_HIDE_DELAY_MS = 3000;
 const STORAGE_VOLUME_KEY = 'cyndi_radio_volume';
 
@@ -1139,6 +1143,7 @@ let player = null;
 let playerReady = false;
 let currentIndex = -1;
 let currentTrack = null;
+let currentTrackCycle = null;
 let targetVolume = loadSavedVolume();
 let isMuted = false;
 let waitingForGestureUnmute = false;
@@ -1206,7 +1211,20 @@ function showToast(message, durationMs = 2400) {
    REAL-TIME LIVE SYNCHRONIZATION (Date.now() + Fixed EPOCH)
    ========================================================================== */
 function getLiveState() {
-  const tempoAtual = (((Date.now() - EPOCH) / 1000) % TOTAL_DURATION + TOTAL_DURATION) % TOTAL_DURATION;
+  const elapsed = (Date.now() - EPOCH) / 1000;
+  const cycle = Math.floor(elapsed / TOTAL_DURATION);
+  if (cycle !== activePlaylistCycle) {
+    let shuffled = shufflePlaylist(PLAYLIST_SOURCE, SHUFFLE_SEED + cycle);
+    const previous = shufflePlaylist(PLAYLIST_SOURCE, SHUFFLE_SEED + cycle - 1);
+    if (shuffled.every((track, index) => track.youtubeId === previous[index].youtubeId)) {
+      shuffled = shuffled.slice();
+      [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+    }
+    PLAYLIST.splice(0, PLAYLIST.length, ...shuffled);
+    activePlaylistCycle = cycle;
+  }
+
+  const tempoAtual = ((elapsed % TOTAL_DURATION) + TOTAL_DURATION) % TOTAL_DURATION;
   let acumulado = 0;
 
   for (let i = 0; i < PLAYLIST.length; i += 1) {
@@ -1242,6 +1260,7 @@ function findNextPlayableIndex(fromIndex) {
 function applyTrackUI(index) {
   currentIndex = index;
   currentTrack = PLAYLIST[index];
+  currentTrackCycle = activePlaylistCycle;
   const nextTrack = PLAYLIST[(index + 1) % PLAYLIST.length];
   const coverUrl = currentTrack.cover || getFallbackCover(currentTrack);
 
@@ -1536,6 +1555,13 @@ function syncToLive(showFeedback = false) {
 }
 
 function advanceAfterErrorOrEnd(wasError = false) {
+  const live = getLiveState();
+  if (currentTrackCycle !== activePlaylistCycle) {
+    errorSkippedIds.clear();
+    loadTrack(live.index, live.offset);
+    return;
+  }
+
   if (wasError && currentTrack) {
     errorSkippedIds.add(currentTrack.youtubeId);
     const nextIdx = findNextPlayableIndex(currentIndex);
@@ -1544,7 +1570,6 @@ function advanceAfterErrorOrEnd(wasError = false) {
   }
 
   // On normal track end, recalculate by the real-time live clock
-  const live = getLiveState();
   if (live.index === currentIndex && live.offset >= currentTrack.duration - 4) {
     // Tiny drift at very end of song -> move cleanly into the next track
     loadTrack((currentIndex + 1) % PLAYLIST.length, 0);

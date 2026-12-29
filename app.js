@@ -1075,6 +1075,26 @@ const PLAYLIST = [
   }
 ];
 
+// Uma semente fixa mantém a ordem embaralhada igual para todos os visitantes,
+// preservando a sincronização da programação entre recargas e dispositivos.
+function shufflePlaylist(items, seed) {
+  let state = seed >>> 0;
+  const nextRandom = () => {
+    state += 0x6D2B79F5;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+
+  for (let index = items.length - 1; index > 0; index -= 1) {
+    const otherIndex = Math.floor(nextRandom() * (index + 1));
+    [items[index], items[otherIndex]] = [items[otherIndex], items[index]];
+  }
+}
+
+shufflePlaylist(PLAYLIST, 0x20261229);
+
 const EPOCH = new Date('2026-01-01T00:00:00Z').getTime();
 const TOTAL_DURATION = PLAYLIST.reduce((sum, track) => sum + track.duration, 0);
 const AUTO_HIDE_DELAY_MS = 3000;

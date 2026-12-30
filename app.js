@@ -1753,12 +1753,51 @@ function init() {
 
   bindEvents();
   loadYouTubeApi();
+  startViewerCount();
 
   // Safety fallback: ensure boot curtain always fades away promptly
   setTimeout(hideBootOverlay, 1200);
 
   // Smooth progress & timer tick
   setInterval(updateProgressUI, 500);
+}
+
+function startViewerCount() {
+  const pill = document.getElementById('viewer-pill');
+  const count = document.getElementById('viewer-count');
+  if (!pill || !count || !globalThis.crypto?.randomUUID) return;
+  // Each open tab gets its own temporary identifier, held only in memory.
+  const id = crypto.randomUUID();
+  let pending = false;
+  async function refresh() {
+    if (document.visibilityState !== 'visible' || pending) return;
+    pending = true;
+    try {
+      const response = await fetch('/api/viewers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      });
+      if (!response.ok) throw new Error('Contador indisponível');
+      const data = await response.json();
+      if (!Number.isInteger(data.count) || data.count < 1) throw new Error('Contagem inválida');
+      count.textContent = new Intl.NumberFormat('pt-BR').format(data.count);
+      const label = data.count === 1 ? '1 pessoa na estação' : `${count.textContent} pessoas na estação`;
+      pill.title = label;
+      pill.setAttribute('aria-label', label);
+      pill.hidden = document.visibilityState !== 'visible';
+    } catch {
+      pill.hidden = true;
+    } finally {
+      pending = false;
+    }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') refresh();
+    else pill.hidden = true;
+  });
+  refresh();
+  setInterval(refresh, 20000);
 }
 
 document.addEventListener('DOMContentLoaded', init);

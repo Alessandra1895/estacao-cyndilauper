@@ -1210,17 +1210,20 @@ function showToast(message, durationMs = 2400) {
 /* ==========================================================================
    REAL-TIME LIVE SYNCHRONIZATION (Date.now() + Fixed EPOCH)
    ========================================================================== */
+function playlistForCycle(cycle) {
+  const shuffled = shufflePlaylist(PLAYLIST_SOURCE, SHUFFLE_SEED + cycle);
+  const previous = shufflePlaylist(PLAYLIST_SOURCE, SHUFFLE_SEED + cycle - 1);
+  if (shuffled.every((track, index) => track.youtubeId === previous[index].youtubeId)) {
+    [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+  }
+  return shuffled;
+}
+
 function getLiveState() {
   const elapsed = (Date.now() - EPOCH) / 1000;
   const cycle = Math.floor(elapsed / TOTAL_DURATION);
   if (cycle !== activePlaylistCycle) {
-    let shuffled = shufflePlaylist(PLAYLIST_SOURCE, SHUFFLE_SEED + cycle);
-    const previous = shufflePlaylist(PLAYLIST_SOURCE, SHUFFLE_SEED + cycle - 1);
-    if (shuffled.every((track, index) => track.youtubeId === previous[index].youtubeId)) {
-      shuffled = shuffled.slice();
-      [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
-    }
-    PLAYLIST.splice(0, PLAYLIST.length, ...shuffled);
+    PLAYLIST.splice(0, PLAYLIST.length, ...playlistForCycle(cycle));
     activePlaylistCycle = cycle;
   }
 
@@ -1297,6 +1300,7 @@ function applyTrackUI(index) {
   dom.miniCover.src = coverUrl;
   dom.miniTitle.textContent = currentTrack.title;
   dom.miniAlbum.textContent = currentTrack.album;
+  updateMediaMetadata(currentTrack);
 
   // Update Drawer
   renderScheduleDrawer();
@@ -1325,7 +1329,7 @@ function renderDrawerRow(track, opts = {}) {
         <div class="track-item-meta">${meta}</div>
       </div>
       <div class="track-item-side">
-        <span class="track-item-dur">${dur}</span>
+        <span class="track-item-dur">${opts.startTime ? escapeHtml(opts.startTime) : dur}</span>
         <span class="${badgeClass}">${badgeText}</span>
       </div>
     </li>
@@ -1340,17 +1344,28 @@ function renderScheduleDrawer() {
 
   // Next 5
   const upcomingHtml = [];
+  let startSeconds = EPOCH / 1000 + currentTrackCycle * TOTAL_DURATION
+    + PLAYLIST.slice(0, currentIndex + 1).reduce((sum, track) => sum + track.duration, 0);
+  let scheduleCycle = currentTrackCycle;
+  let scheduleList = PLAYLIST;
+  const clockFormat = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   for (let i = 1; i <= 5; i += 1) {
     const idx = (currentIndex + i) % PLAYLIST.length;
-    upcomingHtml.push(renderDrawerRow(PLAYLIST[idx]));
+    if (idx === 0) scheduleList = playlistForCycle(++scheduleCycle);
+    const track = scheduleList[idx];
+    upcomingHtml.push(renderDrawerRow(track, { startTime: clockFormat.format(new Date(startSeconds * 1000)) }));
+    startSeconds += track.duration;
   }
   dom.drawerUpcoming.innerHTML = upcomingHtml.join('');
 
   // Previous 5 (most recent first)
   const historyHtml = [];
+  let historyList = PLAYLIST;
+  let historyCycle = currentTrackCycle;
   for (let i = 1; i <= 5; i += 1) {
     const idx = (currentIndex - i + PLAYLIST.length) % PLAYLIST.length;
-    historyHtml.push(renderDrawerRow(PLAYLIST[idx]));
+    if (idx === PLAYLIST.length - 1) historyList = playlistForCycle(--historyCycle);
+    historyHtml.push(renderDrawerRow(historyList[idx]));
   }
   dom.drawerHistory.innerHTML = historyHtml.join('');
 }
@@ -1522,6 +1537,7 @@ function fallbackToMutedAutoplay() {
 }
 
 function loadTrack(index, offset = 0) {
+  stationPaused = false;
   applyTrackUI(index);
   lastLoadedAt = Date.now();
 
@@ -1581,6 +1597,18 @@ function advanceAfterErrorOrEnd(wasError = false) {
 }
 
 function handlePlayerStateChange(event) {
+  const playbackButton = document.getElementById('playback-btn');
+  if (playbackButton && (event.data === YT.PlayerState.PLAYING || event.data === YT.PlayerState.PAUSED)) {
+    const paused = event.data === YT.PlayerState.PAUSED;
+    playbackButton.textContent = paused ? '▶' : '⏸';
+    playbackButton.title = paused ? 'Retomar ao vivo' : 'Pausar';
+    playbackButton.setAttribute('aria-label', playbackButton.title);
+    stationPaused = paused;
+  }
+  if (navigator.mediaSession) {
+    navigator.mediaSession.playbackState = event.data === YT.PlayerState.PLAYING ? 'playing'
+      : event.data === YT.PlayerState.PAUSED ? 'paused' : 'none';
+  }
   if (event.data === YT.PlayerState.PLAYING) {
     clearTimeout(autoplayWatchdog);
     hideBootOverlay();
@@ -1733,11 +1761,12 @@ function bindEvents() {
     showHud();
     if (e.key === 'Escape' && isDrawerOpen) {
       closeDrawer();
+      return;
     }
-    if (waitingForGestureUnmute && isMuted && (e.key === ' ' || e.key === 'Enter')) {
-      unmuteWithVolume();
-      showToast('Som ativado');
-    }
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea, select, button, a, [contenteditable]')) return;
+    if (e.key.toLowerCase() === 'm') { e.preventDefault(); toggleMute(); }
+    else if (e.key.toLowerCase() === 'p') { e.preventDefault(); isDrawerOpen ? closeDrawer() : openDrawer(); }
+    else if (e.key === ' ') { e.preventDefault(); stationPaused ? resumeStation() : pauseStation(); }
   });
 }
 

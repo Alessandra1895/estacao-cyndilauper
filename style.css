@@ -314,6 +314,61 @@ body {
 .viewer-pill[hidden] { display: none; }
 .viewer-pill svg { width: 17px; height: 17px; }
 
+.extra-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.extra-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.extra-btn:hover, .extra-btn:focus-visible { background: rgba(255, 255, 255, 0.17); }
+.extra-btn:disabled { opacity: 0.45; cursor: default; }
+.extra-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.reaction-stream {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 25;
+}
+.reaction-stream span {
+  position: absolute;
+  bottom: 12%;
+  font-size: 2rem;
+  animation: reaction-rise 3.8s ease-out forwards;
+}
+@keyframes reaction-rise {
+  0% { opacity: 0; transform: translateY(0) scale(0.7); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-65vh) scale(1.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reaction-stream span { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .control-actions { flex-wrap: wrap; }
+}
+
 .live-pill {
   display: inline-flex;
   align-items: center;

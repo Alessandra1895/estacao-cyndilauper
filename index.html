@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rádio Cyndi Lauper 24H</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#101124" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Rádio Cyndi Lauper 24H" />
+  <meta property="og:description" content="Sintonize a rádio 24 horas com clipes, áudios e performances de Cyndi Lauper." />
+  <meta property="og:url" content="https://estacao-cyndilauper.vercel.app/" />
+  <meta property="og:image" content="https://estacao-cyndilauper.vercel.app/social-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
@@ -148,6 +159,17 @@
 
         <!-- Controls: Mute/Unmute, Volume, Sync Live (NO Skip button) -->
         <div class="control-actions">
+          <div class="extra-actions" aria-label="Ações da estação">
+            <button type="button" id="playback-btn" class="extra-btn" title="Pausar" aria-label="Pausar">⏸</button>
+            <button type="button" class="extra-btn" data-reaction="heart" title="Enviar coração" aria-label="Enviar coração">❤️</button>
+            <button type="button" class="extra-btn" data-reaction="music" title="Enviar nota musical" aria-label="Enviar nota musical">🎵</button>
+            <button type="button" id="share-btn" class="extra-btn" title="Compartilhar o momento" aria-label="Compartilhar o momento">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>
+            </button>
+            <button type="button" id="fullscreen-btn" class="extra-btn" title="Tela cheia" aria-label="Tela cheia" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
+            </button>
+          </div>
           <div class="volume-group">
             <button
               id="mute-btn"
@@ -258,8 +280,10 @@
 
     <!-- Subtle Transient Toast (e.g. "Sincronizado ao vivo") -->
     <div id="status-toast" class="status-toast" role="status" aria-live="polite"></div>
+    <div id="reaction-stream" class="reaction-stream" aria-hidden="true"></div>
   </main>
 
   <script src="app.js"></script>
+  <script src="enhancements.js"></script>
 </body>
 </html>
